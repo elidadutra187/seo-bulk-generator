@@ -12,7 +12,7 @@ Repository: [elidadutra187/seo-bulk-generator](https://github.com/elidadutra187/
 
 Large product catalogs often repeat the same manual work hundreds or thousands of times: title review, category logic, product description, SEO metadata, tags and commercial copy.
 
-For Lacraste, an e-commerce brand with many prints and product variations, the challenge was to turn creative assets into structured product pages at scale. Each print could become multiple products: traditional t-shirt, oversized, premium, hoodie, sweater, cropped, tank top, body and kidswear.
+For a fashion e-commerce catalog with many prints and product variations, the challenge was to turn creative assets into structured product pages at scale. Each print could become multiple products: traditional t-shirt, oversized, premium, hoodie, sweater, cropped, tank top, body and kidswear.
 
 The goal was to create a repeatable workflow for **SEO content generation, product standardization and catalog scalability**.
 
@@ -83,12 +83,11 @@ This format was used to make the product page more valuable for both search engi
 
 ```text
 seo-bulk-generator/
-├── gerar_descricoes.py
-├── gerar_desktop_todos.py
-├── stamps_data.json
-├── id_map.json
-├── batch_results.json
-├── settings.local.json
+├── seo_generator.py
+├── sample_products.csv
+├── requirements.txt
+├── .env.example
+├── LICENSE
 └── README.md
 ```
 
