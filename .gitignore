@@ -21,3 +21,14 @@ id_map.json
 .idea/
 .vscode/
 .seo-state/
+
+# Local credentials and generated developer files
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+credentials/
+*.pem
+*.key
+*.log
+.pytest_cache/
