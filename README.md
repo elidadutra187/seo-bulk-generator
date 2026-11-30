@@ -1,120 +1,47 @@
 # SEO Bulk Generator
 
-**SEO description generator for large e-commerce catalogs using Python, structured product data and Claude API.**
+Generate reviewable e-commerce copy from a semicolon-delimited CSV using Claude Message Batches. Product associations use a unique `id`, or `sku` when no ID is present. Two products can share the same name without sharing generated content.
 
-This project was created to solve a real e-commerce problem: scaling product descriptions without losing brand consistency, SEO structure or commercial quality.
+## Quick start
 
-Repository: [elidadutra187/seo-bulk-generator](https://github.com/elidadutra187/seo-bulk-generator)
-
----
-
-## Business problem
-
-Large product catalogs often repeat the same manual work hundreds or thousands of times: title review, category logic, product description, SEO metadata, tags and commercial copy.
-
-For a fashion e-commerce catalog with many prints and product variations, the challenge was to turn creative assets into structured product pages at scale. Each print could become multiple products: traditional t-shirt, oversized, premium, hoodie, sweater, cropped, tank top, body and kidswear.
-
-The goal was to create a repeatable workflow for **SEO content generation, product standardization and catalog scalability**.
-
----
-
-## What it does
-
-The system uses product data and structured prompts to generate long-form SEO descriptions for e-commerce products.
-
-It supports:
-
-- product description generation at scale;
-- category-aware copywriting;
-- brand tone standardization;
-- product variation logic;
-- metadata and tag generation;
-- repeatable workflows using structured files;
-- content review before publication.
-
----
-
-## Stack
-
-- **Python** for automation logic
-- **Claude API** for product copy generation
-- **JSON / CSV** for product datasets and mappings
-- **Prompt engineering** for brand voice and content structure
-- **E-commerce SEO** for titles, descriptions, categories and tags
-
----
-
-## Content strategy
-
-The descriptions were designed to balance artistic context and commercial information.
-
-Typical structure:
-
-- **50% to 60%** visual reference, cultural context, print concept and brand language;
-- **40% to 50%** product information, fit, usage, material, occasion and buying argument.
-
-This format was used to make the product page more valuable for both search engines and real customers.
-
----
-
-## Features
-
-- Bulk generation of long SEO product descriptions
-- Product variation support
-- Category and theme-based copy logic
-- JSON datasets for print data
-- ID maps and variation maps
-- Reusable prompt structure
-- Output ready for review and e-commerce publishing
-
----
-
-## Example use cases
-
-- Create SEO descriptions for hundreds of e-commerce products
-- Expand a fashion catalog from a base set of prints
-- Standardize product titles and descriptions
-- Refresh outdated product pages
-- Build brand-consistent product copy at scale
-
----
-
-## Project structure
-
-```text
-seo-bulk-generator/
-├── seo_generator.py
-├── sample_products.csv
-├── requirements.txt
-├── .env.example
-├── LICENSE
-└── README.md
+```bash
+python -m venv .venv
+# Activate the environment for your OS.
+python -m pip install -r requirements.txt
+python seo_generator.py --input examples/input.csv --output products-output.csv --dry-run
+python seo_generator.py --help
+python -m unittest discover -s tests -v
 ```
 
----
+The default is a local plan: no API requests, output files or state files. `examples/input.csv` deliberately contains two fictitious products with the same name and different SKUs. `examples/output-fixture.csv` is a hand-written offline fixture, not an API result or a claim of model quality.
 
-## Expected impact
+## Deliberate execution and costs
 
-- Less manual work for catalog expansion
-- More consistent product pages
-- Better SEO structure
-- Stronger brand voice across products
-- Faster publication workflow
-- Scalable content operation for e-commerce
+Configure `ANTHROPIC_API_KEY` privately in the environment or ignored `.env`. Optionally configure `ANTHROPIC_MODEL`; verify model availability in your account. Only the following explicit flag submits or resumes a billable batch:
 
----
+```bash
+python seo_generator.py --input examples/input.csv --output products-output.csv --execute
+```
 
-## Status
+One request is created per unique product, with up to 2,048 output tokens per request plus input tokens. Actual cost depends on model prices, input and generated tokens, and failures/retries. No fixed budget or hard dollar cap is enforced by this CLI. Check [current batch pricing and processing behavior](https://platform.claude.com/docs/en/build-with-claude/batch-processing) before execution. Batches are asynchronous and can take up to 24 hours. The CLI waits up to one hour, polling every 60 seconds only during an explicit execution; run it again with the same input and state directory to resume.
 
-Portfolio case / evolving project.
+Product names, categories and features are sent to Anthropic when executing. Use authorized data and review the provider's data policies. This audit and the automated tests do not call the paid API.
 
-The project represents a practical example of **marketing automation applied to e-commerce SEO**, combining catalog logic, copywriting, structured data and AI-assisted content generation.
+## Data contract and safeguards
 
----
+- UTF-8/BOM CSV, `;` separator, `name` and at least one of `id`/`sku`. Empty rows are skipped; incomplete rows, missing names/identifiers, duplicate identifiers and duplicate headers are rejected before submission. Optional `category`/`features` default to empty strings. Identifiers stay strings, preserving leading zeros.
+- Result IDs map to stable product identifiers, independent of names and result order. Legacy name-keyed cache files are rejected and must be regenerated.
+- AI results must be objects with nonempty text fields and a list of string tags. HTML descriptions permit a small set of formatting tags without attributes. Invalid, duplicate, missing or unknown batch results stop application to the CSV. Fact checking, commercial accuracy, accessibility and SEO quality still require human review.
+- Missing output columns are added. Titles and meta descriptions are capped at 65 and 155 characters. Source and existing output files are never overwritten; choose a new output path for another export. No store API publication is implemented.
+- Resume data lives under ignored `.seo-state/<input-model-prompt-fingerprint>/state.json`. Changed input/model/prompt gets separate state. Keep state private: it contains catalog data and generated content. Do not commit or share it.
+- A submission intent is saved exclusively before the network call. If submission outcome is unknown, reconcile the batch in the provider dashboard rather than deleting state and blindly resubmitting. This avoids automatic duplicate purchases; it is not a distributed exactly-once guarantee.
 
-## Author
+## Architecture
 
-**Élida Dutra**  
-Growth · E-commerce Ops · SEO · Marketing Automation · AI Workflows
+`CSV validation → stable identity map → explicit batch submission → bounded status polling → typed/HTML validation → new CSV export`. Resume state reuses completed results; no database, recurring job or service is required. Functions live in `seo_generator.py`; tests replace the API transport and use temporary files.
 
-[LinkedIn](https://www.linkedin.com/in/elidadutra) · [GitHub](https://github.com/elidadutra187)
+## Limitations and next steps
+
+Live API behavior, quality and cost are not homologated by offline tests. CSV output is not a guarantee of search ranking, factual accuracy or commercial results. Large files are currently processed in memory. Review spreadsheet formula risks when opening untrusted catalogs in office tools. A provider-level spending cap and streaming CSV export are future work.
+
+Security reporting: [SECURITY.md](SECURITY.md). License: [MIT](LICENSE). Author: Élida Dutra — e-commerce software, Growth and automation.

@@ -20,3 +20,4 @@ id_map.json
 # IDE
 .idea/
 .vscode/
+.seo-state/
