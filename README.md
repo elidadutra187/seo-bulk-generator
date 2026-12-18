@@ -2,6 +2,14 @@
 
 Generate reviewable e-commerce copy from a semicolon-delimited CSV using Claude Message Batches. Product associations use a unique `id`, or `sku` when no ID is present. Two products can share the same name without sharing generated content.
 
+## Walkthrough
+
+Start with the [sample catalog](examples/input.csv) containing products with equal names and distinct SKUs; compare the [offline output fixture](examples/output-fixture.csv). Use the default dry-run for a safe review before considering billable execution.
+
+**Design focus:** stable catalog identity, explicit cost boundaries, validation before writes, and recovery of uncertain batch outcomes. Read [the engineering notes on reliable automation](https://github.com/elidadutra187/elidadutra187/blob/main/engineering-notes.md).
+
+**Verification evidence** (18 December 2026): [Python tests — passed in verified run](https://github.com/elidadutra187/seo-bulk-generator/actions/runs/46422905482). This links a completed historical check, not a promise of current or production test coverage. [Current workflow runs](https://github.com/elidadutra187/seo-bulk-generator/actions).
+
 ## Quick start
 
 ```bash
