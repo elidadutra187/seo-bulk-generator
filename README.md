@@ -1,5 +1,8 @@
 # SEO Bulk Generator
 
+[![Python tests](https://github.com/elidadutra187/seo-bulk-generator/actions/workflows/python-tests.yml/badge.svg?branch=main)](https://github.com/elidadutra187/seo-bulk-generator/actions/workflows/python-tests.yml)
+
+
 Generate reviewable e-commerce copy from a semicolon-delimited CSV using Claude Message Batches. Product associations use a unique `id`, or `sku` when no ID is present. Two products can share the same name without sharing generated content.
 
 ## Walkthrough
