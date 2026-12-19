@@ -1,3 +1,5 @@
+![SEO Bulk Generator](profile-cover.svg)
+
 # SEO Bulk Generator
 
 [![Python tests](https://github.com/elidadutra187/seo-bulk-generator/actions/workflows/python-tests.yml/badge.svg?branch=main)](https://github.com/elidadutra187/seo-bulk-generator/actions/workflows/python-tests.yml)
